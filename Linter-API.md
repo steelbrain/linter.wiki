@@ -29,27 +29,25 @@ If you think that you don't need to be asynchronous, then You can return the dir
 
 #### Messages
 
-Linter by default provides styling support for three types `Error`, `Warning` and `Trace`.
+Linters should return an array of `Error`s and `Warning`s.
 
 ```js
-// Error
+// Error/Warning
 {
-  Type: "Error",
+  Type: ?String, "Error" or "Warning"
   Message: ?String,
   HTML: ?String,
   File: String,
   Position: ?Range,
-  Trace: array<Trace>
+  Trace: ?array<Trace>
 }
-// Warning
-{
-  Type: "Warning",
-  Message: ?String,
-  HTML: ?String,
-  File: String,
-  Position: ?Range,
-  Trace: array<Trace>
-}
+```
+
+`Trace` is an optional type that you embed inside an `Error` or `Warning`.
+
+TODO: Document what you might use a Trace for. Maybe with an example?
+
+```js
 // Trace
 {
   Type: "Trace",
