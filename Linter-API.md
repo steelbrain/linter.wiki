@@ -39,7 +39,7 @@ Linters should return an array of `Error`s and `Warning`s.
   HTML: ?String,
   File: ?String,
   Position: ?Range,
-  Trace: array<Trace>
+  ?Trace: array<Trace>
 }
 ```
 
