@@ -34,7 +34,7 @@ Linters should return an array of `Error`s and `Warning`s.
 ```js
 // Error/Warning
 {
-  Type: ?String, "Error" or "Warning"
+  Type: ?String, // "Error" or "Warning"
   Message: ?String,
   HTML: ?String,
   File: String,
