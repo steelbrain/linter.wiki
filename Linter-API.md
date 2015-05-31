@@ -17,7 +17,7 @@ and You should return an object like this from your provideLinter function
 ```coffee
 provider =
   scopes: ['source.js', 'source.php']
-  scope: 'file' // or 'project'
+  scope: 'file' # or 'project'
   lintOnFly: false # must be false for scope: 'project'
   lint: (TextEditor, TextBuffer)->
     return new Promise (Resolve, Reject)->
