@@ -16,12 +16,12 @@ and You should return an object like this from your provideLinter function
 
 ```coffee
 provider =
-  scopes: ['source.js', 'source.php']
+  grammarScopes: ['source.js', 'source.php']
   scope: 'file' # or 'project'
   lintOnFly: false # must be false for scope: 'project'
-  lint: (textEditor, textBuffer)->
+  lint: (textEditor)->
     return new Promise (resolve, reject)->
-      Message = {type: 'Error', message: 'Something went wrong', position:[[1,0], [1,1]]}
+      Message = {type: 'Error', message: 'Something went wrong', position:[[0,0], [0,1]]}
       resolve([message])
 ```
 
@@ -35,17 +35,17 @@ Linters should return an array of `Error`s and `Warning`s.
 // Error/Warning
 {
   type: String, // "Error" or "Warning"
-  message: ?String,
+  text: ?String,
   html: ?String,
-  file: ?String,
-  position: ?Range,
+  filePath: ?String,
+  range: ?Range,
   trace: ?array<Trace>
 }
 ```
 
 `Trace` is an optional type that you embed inside an `Error` or `Warning`.
 
-It can be used to provide backtraces or reference to other files or ranges. This is how it looks like. Also note that you can provide any `type` attribute in the trace object.
+It can be used to provide backtraces or reference to other files or ranges. This is how it looks like. Also note that you can provide any `type` attribute in the trace array.
 
 ![Screenshot](https://cloud.githubusercontent.com/assets/4278113/8051890/80620880-0e36-11e5-95de-0ac04cbdf66e.png)
 
@@ -53,9 +53,9 @@ It can be used to provide backtraces or reference to other files or ranges. This
 // Trace
 {
   type: "Trace",
-  message: ?String,
+  text: ?String,
   html: ?String,
-  file: String,
-  position: ?Range
+  filePath: String,
+  range: ?Range
 }
 ```
