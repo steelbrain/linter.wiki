@@ -1,108 +1,3 @@
-This page is a demo of how you can transition to the new API.
-
-Writing Linters using Old API
-=============================
-
-**package.json**
-```json
-"linter-package": true
-```
-**init.coffee**
-```coffee
-module.exports =
-  config:
-    stylintExecutablePath:
-      type: 'string'
-      title: 'Stylint Executable Path'
-      default: '/usr/local/bin/stylint'
-
-    runWithStrictMode:
-      default: false
-      title: 'Always run Stylint in \'strict mode\' (no config is needed).'
-      type: 'boolean'
-
-  activate: ->
-    console.log 'activate linter-stylint'
-```
-**linter-stylint.coffee**
-```coffee
-linterPath = atom.packages.getLoadedPackage("linter").path
-Linter = require "#{linterPath}/lib/linter"
-{findFile, warn} = require "#{linterPath}/lib/utils"
-{CompositeDisposable} = require 'atom'
-
-class LinterStylint extends Linter
-  # The syntax that the linter handles. May be a string or
-  # list/tuple of strings. Names should be all lowercase.
-  @syntax: ['source.styl', 'source.stylus']
-
-  # A string, list, tuple or callable that returns a string, list or tuple,
-  # containing the command line (with arguments) used to lint.
-  cmd: ['stylint']
-
-  executablePath: null
-
-  linterName: 'stylint'
-
-  # A regex pattern used to extract information from the executable's output.
-  # ((?P<warning>Warning)|(?P<fail>Error)):\s*(?P<message>.+)\s*.*\s*Line:\s*(?P<line>\d+):\s*(?P<near>.*\S)
-  regex:
-    '((?P<warning>Warning)|(?P<error>Error)):\\s*(?P<message>.+)\\s*'+
-    'File:\\s(?P<file>.+)\\s*' +
-    'Line:\\s(?P<line>\\d+):\\s*(?P<near>.+\\S)'
-  regexFlags: 'im'
-
-  isNodeExecutable: yes
-
-  constructor: (editor) ->
-    super(editor)
-
-    @disposables = new CompositeDisposable
-
-    item = atom.workspace.getActivePaneItem()
-    file = editor?.buffer.file
-    filePath = file?.path
-
-    if filePath
-      @cmd = @cmd.concat [filePath]
-
-    config = findFile @cwd, ['.stylintrc']
-    @cmd = @cmd.concat ['-c', config] if config
-
-    @disposables.add atom.config.observe 'linter-stylint.stylintExecutablePath', =>
-      executablePath = atom.config.get 'linter-stylint.stylintExecutablePath'
-
-      if executablePath
-        @executablePath = if executablePath.length > 0 then executablePath else null
-
-    @disposables.add atom.config.observe 'linter-stylint.runWithStrictMode', =>
-      strictMode = atom.config.get 'linter-stylint.runWithStrictMode'
-
-      if strictMode
-        @cmd = @cmd.concat ['-s']
-      else
-        index = @cmd.indexOf('-s')
-        if index > -1
-          @cmd.splice(index, 1)
-
-  formatMessage: (match) ->
-    type = if match.error
-      "Error"
-    else if match.warning
-      "Warning"
-    else
-      warn "Regex does not match lint output", match
-      ""
-
-    "#{match.message} (#{type}: #{match.near})"
-
-  destroy: ->
-    super
-    @disposables.dispose()
-
-module.exports = LinterStylint
-````
-
 Writing Linters using New API
 =============================
 **package.json**
@@ -117,20 +12,45 @@ Writing Linters using New API
 ```
 ***init.coffee***
 ```coffee
+{CompositeDisposable} = require('atom')
+
 module.exports =
   config:
-    stylintExecutablePath:
+    linterExecutablePath:
       type: 'string'
-      title: 'Stylint Executable Path'
-      default: '/usr/local/bin/stylint'
-
-    runWithStrictMode:
-      default: false
-      title: 'Always run Stylint in \'strict mode\' (no config is needed).'
-      type: 'boolean'
-
+      title: 'Some Executable Path'
+      default: '/usr/local/bin/linter'
   activate: ->
-    console.log 'activate linter-stylint'
+    @subscriptions = new CompositeDisposable
+    @subscriptions.add atom.config.observe 'linter-stylint.stylintExecutablePath', (executablePath) =>
+      @executablePath = executablePath
+  deactivate: ->
+    @subscriptions.dispose()
   provideLinter: ->
-  
+    ChildProcess = require('child_process')
+    provider =
+      grammarScopes: ['source.js']
+      scope: 'file' # or 'project'
+      lintOnFly: false # must be false for scope: 'project'
+      lint: (textEditor) =>
+        return new Promise (resolve, reject) =>
+          filePath = textEditor.getPath()
+          ChildProcess.exec(@executablePath, [filePath, '--json'], function(err, stdout, stderr){
+            Info = JSON.parse(stdout)
+            return resolve([]) if Info.passed
+            Messages = []
+            Info.errors.forEach (error) ->
+              Messages.push({
+                type: error.type,
+                text: error,
+                file: (error.file || filePath),
+                position: [
+                  # Atom expects ranges to be 0-based
+                  [error.lineStart - 1, error.charStart - 1],
+                  [error.lineEnd - 1, error.charEnd]
+                ]
+              })
+            Resolve(Messages)
+          })
+
 ```
