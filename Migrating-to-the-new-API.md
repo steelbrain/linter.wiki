@@ -16,13 +16,13 @@ Writing Linters using New API
 
 module.exports =
   config:
-    linterExecutablePath:
+    executablePath:
       type: 'string'
       title: 'Some Executable Path'
       default: '/usr/local/bin/linter'
   activate: ->
     @subscriptions = new CompositeDisposable
-    @subscriptions.add atom.config.observe 'linter-stylint.stylintExecutablePath', (executablePath) =>
+    @subscriptions.add atom.config.observe 'linter-example.executablePath', (executablePath) =>
       @executablePath = executablePath
   deactivate: ->
     @subscriptions.dispose()
