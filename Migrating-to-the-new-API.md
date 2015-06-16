@@ -14,7 +14,7 @@ __Note:__ You don't need to set `linter-package` in the package.json file. and i
 ```
 ***init.coffee***
 ```coffee
-{CompositeDisposable} = require('atom')
+{BufferedProcess, CompositeDisposable} = require 'atom'
 
 module.exports =
   config:
@@ -24,12 +24,12 @@ module.exports =
       default: '/usr/local/bin/linter'
   activate: ->
     @subscriptions = new CompositeDisposable
-    @subscriptions.add atom.config.observe 'linter-example.executablePath', (executablePath) =>
-      @executablePath = executablePath
+    @subscriptions.add atom.config.observe 'linter-example.executablePath',
+      (executablePath) =>
+        @executablePath = executablePath
   deactivate: ->
     @subscriptions.dispose()
   provideLinter: ->
-    ChildProcess = require('child_process')
     provider =
       grammarScopes: ['source.js']
       scope: 'file' # or 'project'
@@ -37,22 +37,31 @@ module.exports =
       lint: (textEditor) =>
         return new Promise (resolve, reject) =>
           filePath = textEditor.getPath()
-          ChildProcess.exec(@executablePath, [filePath, '--json'], function(err, stdout, stderr){
-            Info = JSON.parse(stdout)
-            return resolve([]) if Info.passed
-            Messages = []
-            Info.errors.forEach (error) ->
-              Messages.push({
+          json = ""
+          process = new BufferedProcess
+            command: @executablePath
+            args: [filePath, '--json']
+            stdout: (data) ->
+              json += data
+            exit: (code) ->
+              return resolve [] unless code is 0
+              info = try JSON.parse json
+              return resolve [] unless info?
+              return resolve [] if info.passed
+              resolve info.errors.map (error) ->
                 type: error.type,
-                text: error,
-                filePath: (error.file || filePath),
+                text: error.message,
+                filePath: error.file or filePath,
                 range: [
                   # Atom expects ranges to be 0-based
                   [error.lineStart - 1, error.charStart - 1],
                   [error.lineEnd - 1, error.charEnd]
                 ]
-              })
-            Resolve(Messages)
-          })
-
+                
+          process.onWillThrowError ({error,handle}) ->
+            atom.notifications.addError "Failed to run #{@executablePath}",
+              detail: "#{error.message}"
+              dismissable: true
+            handle()
+            resolve []
 ```
