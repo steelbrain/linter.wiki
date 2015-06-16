@@ -45,8 +45,8 @@ module.exports =
               Messages.push({
                 type: error.type,
                 text: error,
-                file: (error.file || filePath),
-                position: [
+                filePath: (error.file || filePath),
+                range: [
                   # Atom expects ranges to be 0-based
                   [error.lineStart - 1, error.charStart - 1],
                   [error.lineEnd - 1, error.charEnd]
