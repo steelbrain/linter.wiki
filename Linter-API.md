@@ -4,9 +4,9 @@ The Linter API allows you to lint you to lint files of different specified scope
 You will need to add this to your package.json file
 ```js
 "providedServices": {
-  "linter-plus": {
+  "linter": {
     "versions": {
-      "0.1.0": "provideLinter"
+      "0.3.0": "provideLinter"
     }
   }
 }
