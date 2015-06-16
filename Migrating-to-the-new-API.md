@@ -37,15 +37,15 @@ module.exports =
       lint: (textEditor) =>
         return new Promise (resolve, reject) =>
           filePath = textEditor.getPath()
-          json = ""
+          json = []
           process = new BufferedProcess
             command: @executablePath
             args: [filePath, '--json']
             stdout: (data) ->
-              json += data
+              json.push data
             exit: (code) ->
               return resolve [] unless code is 0
-              info = try JSON.parse json
+              info = try JSON.parse json.join('\n')
               return resolve [] unless info?
               return resolve [] if info.passed
               resolve info.errors.map (error) ->
