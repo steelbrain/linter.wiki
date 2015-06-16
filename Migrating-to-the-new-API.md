@@ -1,5 +1,7 @@
 Writing Linters using New API
 =============================
+__Note:__ You don't need to set `linter-package` in the package.json file. and init.coffee is an example of a main file.
+
 **package.json**
 ```json
 "providedServices": {
