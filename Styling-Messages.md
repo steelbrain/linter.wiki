@@ -5,13 +5,20 @@ All you have to do is add a type of your choice to the message object and add cs
 ```css
 /* Ref: https://github.com/atom/one-dark-ui/blob/master/styles/ui-variables.less */
 @import "ui-variables";
+@import 'octicon-utf-codes';
 atom-text-editor::shadow .linter-highlight, .linter-highlight{
   &.info {
-    /* Style for the gutter and badge highlight */
-    background-color: @background-color-info;
-    color: white;
+    /* Style for Message Badges */
+    &:not(.line-number){
+      background-color: @background-color-info;
+      color: white;
+    }
+    /* Style for Gutter */
+    .icon-right::before{
+      color: @background-color-info;
+    }
+    /* Style for the text editor highlight */
     .region {
-      /* Style for the text editor highlight */
       border-bottom: 1px dashed @background-color-info;
     }
   }
