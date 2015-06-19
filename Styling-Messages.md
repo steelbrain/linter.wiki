@@ -2,6 +2,8 @@ Linter comes with two default Message Types `Error` and `Warning`. If these type
 
 All you have to do is add a type of your choice to the message object and add css for the lowercase version of that type, For example if the type is `Info` it's style would be
 
+__Note:__ Spaces in Types are converted to dashes for css classes.
+
 ```css
 /* Ref: https://github.com/atom/one-dark-ui/blob/master/styles/ui-variables.less */
 @import "ui-variables";
