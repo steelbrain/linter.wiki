@@ -6,7 +6,7 @@ You will need to add this to your package.json file
 "providedServices": {
   "linter": {
     "versions": {
-      "0.3.0": "provideLinter"
+      "1.0.0": "provideLinter"
     }
   }
 }
