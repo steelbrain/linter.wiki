@@ -7,7 +7,7 @@ __Note:__ You don't need to set `linter-package` in the package.json file. and i
 "providedServices": {
   "linter": {
     "versions": {
-      "0.3.0": "provideLinter"
+      "1.0.0": "provideLinter"
     }
   }
 }
