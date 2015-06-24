@@ -1,4 +1,4 @@
-The Linter API allows you to lint you to lint files of different specified scopes.
+The Linter API allows you to lint files of different specified scopes.
 
 #### Defining a provider
 You will need to add this to your package.json file
