@@ -23,7 +23,7 @@ provider =
   lintOnFly: false # must be false for scope: 'project'
   lint: (textEditor)->
     return new Promise (resolve, reject)->
-      Message = {type: 'Error', message: 'Something went wrong', position:[[0,0], [0,1]]}
+      message = {type: 'Error', message: 'Something went wrong', position:[[0,0], [0,1]]}
       resolve([message])
 ```
 
