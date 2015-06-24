@@ -56,7 +56,7 @@ It can be used to provide backtraces or reference to other files or ranges. This
 {
   type: "Trace",
   text?: string,
-  html?: String,
+  html?: string,
   filePath: string,
   range?: Range
 }
