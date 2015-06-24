@@ -36,12 +36,12 @@ Linters should return an array of `Error`s and `Warning`s.
 ```js
 // Error/Warning
 {
-  type: String, // "Error" or "Warning"
-  text: ?String,
-  html: ?String,
-  filePath: ?String,
-  range: ?Range,
-  trace: ?array<Trace>
+  type: string, // "Error" or "Warning"
+  text?: string,
+  html?: string,
+  filePath?: string,
+  range?: Range,
+  trace?: Array<Trace>
 }
 ```
 
@@ -55,9 +55,9 @@ It can be used to provide backtraces or reference to other files or ranges. This
 // Trace
 {
   type: "Trace",
-  text: ?String,
-  html: ?String,
-  filePath: String,
-  range: ?Range
+  text?: string,
+  html?: String,
+  filePath: string,
+  range?: Range
 }
 ```
