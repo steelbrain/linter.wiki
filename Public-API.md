@@ -22,4 +22,53 @@ module.exports = myPackage =
 
 #### API
 
-Write something here
+```js
+type Linter = shape(
+
+)
+type Message = shape(
+
+)
+
+class Linter{
+  views: LinterViews
+  commands: LinterCommands
+
+  addLinter(linter: Linter): void
+  deleteLinter(linter: Linter): void
+  hasLinter(linter: Linter): bool
+  getLinters(): Set<Linter>
+  onDidChangeProjectMessages(Callback: Function<Map<Linter, array<Message>>): void
+  getProjectMessages(): Map<Linter, array<Message>>
+  setProjectMessages(linter: Linter, messages: array<Message>): void
+  deleteProjectMessages(linter: Linter): void
+  getActiveEditorLinter(): ?EditorLinter
+  getEditorLinter(textEditor: TextEditor): ?EditorLinter
+  eachEditorLinter(callback: Function<EditorLinter>): void
+  observeEditorLinters(callback: Function<EditorLinter>): void
+}
+class EditorLinter{
+  toggleStatus(): void
+  getStatus(): bool
+  setStatus(status: bool): void
+  getMessages(): Map<Linter, array<Message>>
+  deleteMessages(linter: Linter): void
+  setMessages(linter: Linter, array<Message>): void
+  onDidUpdate(callback: Function<Map<Linter, array<Message>>>): void
+  onDidDestroy(callback: Function): void
+  lint(): void
+}
+class LinterViews{
+  getMessages(): array<Message>
+  setPanelVisibility(status: Bool): void // It hides the panel workspace
+  setShowPanel(status: Bool): void // It hides the panel element and persists in settings
+  setShowBubble(status: Bool): void
+  setUnderlineIssues(status: Bool): void
+  render(): void
+}
+class LinterCommands {
+  toggleLinter(): void // Toggles the active editor linter
+  lint(): void
+  nextError(): void // Points the user cursor to next error location
+}
+```
