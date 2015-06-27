@@ -24,10 +24,18 @@ module.exports = myPackage =
 
 ```js
 type Linter = shape(
-
+  grammarScopes: array<string>
+  scope: enum{'file', 'project'}
+  lintOnFly: bool
+  lint: function<TextEditor>
 )
 type Message = shape(
-
+  type: string,
+  text?: string,
+  html?: string,
+  filePath?: string,
+  range?: Range,
+  trace?: Array<Trace>
 )
 
 class Linter{
