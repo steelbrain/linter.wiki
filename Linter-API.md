@@ -31,12 +31,9 @@ If you think that you don't need to be asynchronous, then You can return the dir
 
 #### Messages
 
-Linters should return an array of `Error`s and `Warning`s.
-
 ```js
-// Error/Warning
 {
-  type: string, // "Error" or "Warning"
+  type: string,
   text?: string,
   html?: string,
   filePath?: string,
