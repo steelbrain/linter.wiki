@@ -53,7 +53,7 @@ class Linter{
   getActiveEditorLinter(): ?EditorLinter
   getEditorLinter(textEditor: TextEditor): ?EditorLinter
   eachEditorLinter(callback: Function<EditorLinter>): void
-  observeEditorLinters(callback: Function<EditorLinter>): void
+  observeEditorLinters(callback: Function<EditorLinter>): Disposible
 }
 class EditorLinter{
   toggleStatus(): void
@@ -62,8 +62,8 @@ class EditorLinter{
   getMessages(): Map<Linter, array<Message>>
   deleteMessages(linter: Linter): void
   setMessages(linter: Linter, array<Message>): void
-  onDidUpdate(callback: Function<Map<Linter, array<Message>>>): void
-  onDidDestroy(callback: Function): void
+  onDidUpdate(callback: Function<Map<Linter, array<Message>>>): Disposible
+  onDidDestroy(callback: Function): Disposible
   lint(): void
 }
 class LinterViews{
