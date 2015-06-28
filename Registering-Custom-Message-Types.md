@@ -7,7 +7,6 @@ __Note:__ Spaces in Types are converted to dashes for css classes.
 ```css
 /* Ref: https://github.com/atom/one-dark-ui/blob/master/styles/ui-variables.less */
 @import "ui-variables";
-@import 'octicon-utf-codes';
 atom-text-editor::shadow .linter-highlight, .linter-highlight{
   &.info {
     /* Style for Message Badges */
