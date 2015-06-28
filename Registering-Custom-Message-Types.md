@@ -1,4 +1,4 @@
-Linter comes with two default Message Types `Error` and `Warning`. If these types don't suite you and You want to create your own, Then it's easy as in pie.
+Linter comes with three default Message Types `Error`, `Warning` and `Trace`. If these types don't suite you and You want to create your own, Then it's easy as in pie.
 
 All you have to do is add a type of your choice to the message object and add css for the lowercase version of that type, For example if the type is `Info` it's style would be
 
