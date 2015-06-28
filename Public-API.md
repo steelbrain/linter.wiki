@@ -6,7 +6,7 @@ You'll need to add this in your package's package.json file
 "consumedServices": {
   "linter-plus-self": {
     "versions": {
-      "1.0.0": "consumeLinter"
+      "0.1.0": "consumeLinter"
     }
   }
 }
