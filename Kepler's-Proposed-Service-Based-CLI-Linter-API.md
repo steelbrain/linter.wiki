@@ -6,7 +6,7 @@ You will need to add this to your package.json file
 "providedServices": {
   "linter:cli": {
     "versions": {
-      "1.2.0": "provideLinter"
+      "1.2.0": "provideCLI"
     }
   }
 }
@@ -17,7 +17,7 @@ and You should return an object like this from your provideLinter function
 __Note:__ You can return more than one providers at once by wrapping them in an Array.
 
 ```coffee
-provider =
+providerCLI =
   grammarScopes: ['source.js', 'source.php'] # May be '#' for any file. 
   scope: 'file' # or 'project'
   lintOnFly: false # must be false for scope: 'project'
