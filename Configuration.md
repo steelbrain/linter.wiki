@@ -14,6 +14,6 @@ There are all sorts of useful changes you can make to how the AtomLinter behaves
 ```coffee-script
 # ... rest of the file ...
 linter:
-  lintOnFly: false # Do not lint while typing, but only when 
+  lintOnFly: false # Do not lint while typing, but only on save
   showErrorPanel: false # Do not show the error panel at the bottom of the page
 ```
