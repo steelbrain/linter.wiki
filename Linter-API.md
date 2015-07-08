@@ -12,9 +12,9 @@ You will need to add this to your package.json file
 }
 ```
 
-and You should return an object like this from your provideLinter function
+and you should return an object like this from your `provideLinter` function
 
-__Note:__ You can return more than one providers at once by wrapping them in an Array.
+__Note:__ You can return more than one providers at once by wrapping them in an `Array`.
 
 ```coffee
 provider =
@@ -27,7 +27,7 @@ provider =
       resolve([message])
 ```
 
-If you think that you don't need to be asynchronous, then You can return the direct results instead of returning a Promise.
+If you think that you don't need to be asynchronous, then you can return the direct results instead of returning a `Promise`.
 
 #### Messages
 
@@ -44,7 +44,7 @@ If you think that you don't need to be asynchronous, then You can return the dir
 
 `Trace` is an optional type that you embed inside an `Error` or `Warning`.
 
-It can be used to provide backtraces or reference to other files or ranges. This is how it looks like. Also note that you can provide any `type` attribute in the trace object.
+It can be used to provide backtraces or references to other files or ranges. This is how it looks like. Also note that you can provide any `type` attribute in the trace object.
 
 ![Screenshot](https://cloud.githubusercontent.com/assets/4278113/8051890/80620880-0e36-11e5-95de-0ac04cbdf66e.png)
 
