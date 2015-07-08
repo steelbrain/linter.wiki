@@ -1,5 +1,5 @@
 # Configuring AtomLinter
-There are all sorts of useful changes you can make to how the AtomLinter behaves. You can tweak most of it's behaviour by adding lines to your Atom config: `config.cson`. 
+There are all sorts of useful changes you can make to how the AtomLinter behaves. You can tweak most of its behaviour by adding lines to your Atom config: `config.cson`. 
 
 ## Configurable settings:
 - **`lintOnFly`:** *(Default: `true`)* Lint files while typing, without the need to save them 
