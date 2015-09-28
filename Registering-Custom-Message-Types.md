@@ -7,15 +7,15 @@ __Note:__ Spaces in Types are converted to dashes for css classes.
 ```css
 /* Ref: https://github.com/atom/one-dark-ui/blob/master/styles/ui-variables.less */
 @import "ui-variables";
-atom-text-editor::shadow .linter-highlight, .linter-highlight{
+atom-text-editor::shadow .linter-highlight, .linter-highlight {
   &.info {
     /* Style for Message Badges */
-    &:not(.line-number){
+    &:not(.line-number) {
       background-color: @background-color-info;
       color: white;
     }
     /* Style for Gutter */
-    .icon-right::before{
+    .linter-gutter {
       color: @background-color-info;
     }
     /* Style for the text editor highlight */
