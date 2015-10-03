@@ -55,6 +55,7 @@ It can be used to provide backtraces or references to other files or ranges. Thi
   text?: string,
   html?: string,
   filePath: string,
-  range?: Range
+  range?: Range,
+  class?: string
 }
 ```
