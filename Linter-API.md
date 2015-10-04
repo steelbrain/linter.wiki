@@ -18,10 +18,11 @@ __Note:__ You can return more than one providers at once by wrapping them in an 
 
 ```coffee
 provider =
+  name: 'Some Linter'
   grammarScopes: ['source.js', 'source.php']
   scope: 'file' # or 'project'
   lintOnFly: false # must be false for scope: 'project'
-  lint: (textEditor)->
+  lint: (textEditor) ->
     return new Promise (resolve, reject)->
       message = {type: 'Error', text: 'Something went wrong', range:[[0,0], [0,1]], filePath: textEditor.getPath()}
       resolve([message])
