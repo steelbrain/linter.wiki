@@ -35,6 +35,7 @@ module.exports =
   provideLinter: ->
     helpers = require('atom-linter')
     provider =
+      name: 'Some Linter'
       grammarScopes: ['source.js']
       scope: 'file' # or 'project'
       lintOnFly: false # must be false for scope: 'project'
