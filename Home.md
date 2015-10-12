@@ -1,1 +1,1 @@
-Welcome to the linter-plus wiki!
+Welcome to the linter wiki!
