@@ -48,7 +48,7 @@ If you think that you don't need to be asynchronous, then you can return the dir
 
 It can be used to provide backtraces or references to other files or ranges. This is how it looks like. Also note that you can provide any `type` attribute in the trace object.
 
-![Screenshot](https://cloud.githubusercontent.com/assets/4278113/8051890/80620880-0e36-11e5-95de-0ac04cbdf66e.png)
+![Screenshot](https://cloud.githubusercontent.com/assets/4278113/10680812/6ecf6d64-78e0-11e5-972b-4a47261d19e3.png)
 
 ```js
 // Trace
