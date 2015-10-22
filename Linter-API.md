@@ -15,7 +15,7 @@ You will need to add this to your package.json file
 and you should return an object like this from your `provideLinter` function
 
 __Note:__ You can return more than one providers at once by wrapping them in an `Array`.
-__Note:__ You can make your provider get triggered on all scopes by using `grammerScopes: ['*']`
+__Note:__ You can make your provider get triggered on all scopes by using `grammarScopes: ['*']`
 
 ```coffee
 provider =
