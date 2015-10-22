@@ -17,16 +17,24 @@ and you should return an object like this from your `provideLinter` function
 __Note:__ You can return more than one providers at once by wrapping them in an `Array`.
 __Note:__ You can make your provider get triggered on all scopes by using `grammarScopes: ['*']`
 
-```coffee
-provider =
-  name: 'Some Linter'
-  grammarScopes: ['source.js', 'source.php']
-  scope: 'file' # or 'project'
-  lintOnFly: false # must be false for scope: 'project'
-  lint: (textEditor) ->
-    return new Promise (resolve, reject)->
-      message = {type: 'Error', text: 'Something went wrong', range:[[0,0], [0,1]], filePath: textEditor.getPath()}
-      resolve([message])
+```js
+const provider = {
+  name: 'Some Linter',
+  grammarScopes: ['source.js', 'source.php'],
+  scope: 'file', // or 'project'
+  lintOnFly: false,
+  lint: function(textEditor) {
+    return new Promise(function(resolve, reject) {
+      // do something async or
+      return [{
+        type: 'Error',
+        text: 'Something went wrong',
+        range:[[0,0], [0,1]],
+        filePath: textEditor.getPath()
+      }]
+    })
+  }
+}
 ```
 
 If you think that you don't need to be asynchronous, then you can return the direct results instead of returning a `Promise`.
