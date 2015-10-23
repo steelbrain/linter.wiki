@@ -46,33 +46,27 @@ class Linter{
   deleteLinter(linter: Linter): void
   hasLinter(linter: Linter): bool
   getLinters(): Set<Linter>
-  onDidChangeProjectMessages(Callback: Function<Map<Linter, array<Message>>): void
-  getProjectMessages(): Map<Linter, array<Message>>
-  setProjectMessages(linter: Linter, messages: array<Message>): void
-  deleteProjectMessages(linter: Linter): void
+  setMessages(linter: Linter, messages: array<Message>): void
+  deleteMessages(linter: Linter): void
+  getMessages(): array<Message>
+  onDidUpdateMessages(callback:Function<{linter, messages, editor}>)
   getActiveEditorLinter(): ?EditorLinter
   getEditorLinter(textEditor: TextEditor): ?EditorLinter
   eachEditorLinter(callback: Function<EditorLinter>): void
   observeEditorLinters(callback: Function<EditorLinter>): Disposible
 }
-class EditorLinter{
-  toggleStatus(): void
-  getStatus(): bool
-  setStatus(status: bool): void
-  getMessages(): Map<Linter, array<Message>>
-  deleteMessages(linter: Linter): void
-  setMessages(linter: Linter, array<Message>): void
-  onDidUpdate(callback: Function<Map<Linter, array<Message>>>): Disposible
-  onDidDestroy(callback: Function): Disposible
-  lint(): void
-}
-class LinterViews{
+class EditorLinter {
   getMessages(): array<Message>
-  setPanelVisibility(status: Bool): void // It hides the panel workspace
-  setShowPanel(status: Bool): void // It hides the panel element and persists in settings
-  setShowBubble(status: Bool): void
-  setUnderlineIssues(status: Bool): void
-  render(): void
+  onDidMessageAdd(callback: Function<Message>): Disposable
+  onDidMessageDelete(callback: Function<Message>): Disposable
+  onDidMessageChange(callback: Function<{type: enum{'add', 'delete'}, message: Message}>)
+  onDidCalculateLineMessages(callback: Function): void
+  onDidDestroy(callback: Function): void
+}
+class LinterViews {
+  render({added, removed, messages}): void
+  updateCounts(): void
+  renderBubble(?editorLinter): void
 }
 class LinterCommands {
   toggleLinter(): void // Toggles the active editor linter
