@@ -54,7 +54,7 @@ If you think that you don't need to be asynchronous, then you can return the dir
 
 `Trace` is an optional type that you embed inside an `Error` or `Warning`.
 
-It can be used to provide backtraces or references to other files or ranges. This is how it looks like. Also note that you can provide any `type` attribute in the trace object.
+It can be used to provide backtraces or references to other files or ranges. This is what it looks like. Also note that you can provide any `type` attribute in the trace object.
 
 ![Screenshot](https://cloud.githubusercontent.com/assets/4278113/10680812/6ecf6d64-78e0-11e5-972b-4a47261d19e3.png)
 
