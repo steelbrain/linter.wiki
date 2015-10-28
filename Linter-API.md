@@ -18,8 +18,6 @@ __Note:__ You can return more than one providers at once by wrapping them in an 
 
 __Note:__ You can make your provider get triggered on all scopes by using `grammarScopes: ['*']`.
 
-__Note:__ You must either provide `text` or `html`, providing both is an error.
-
 ```js
 const provider = {
   name: 'Some Linter',
@@ -54,6 +52,7 @@ If you think that you don't need to be asynchronous, then you can return the dir
   trace?: Array<Trace>
 }
 ```
+__Note:__ You must either provide `text` or `html`, providing both is an error.
 
 `Trace` is an optional type that you embed inside an `Error` or `Warning`.
 
