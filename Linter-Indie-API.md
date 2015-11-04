@@ -40,7 +40,7 @@ Because we're adding the provider to disposables, the provider's messages will a
 
 #### API
 
-```
+```js
 class IndieRegistry {
   register({name}): Indie
   has(Indie): Boolean
