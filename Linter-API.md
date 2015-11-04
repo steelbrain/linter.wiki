@@ -1,4 +1,5 @@
 The Linter API allows you to lint files of different specified scopes.
+__Note:__ Linter also supports PUSH style linters with a different API service. See [Linter-Indie-API](Linter-Indie-API)
 
 #### Defining a provider
 You will need to add this to your package.json file
