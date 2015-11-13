@@ -46,4 +46,9 @@ class IndieRegistry {
   has(Indie): Boolean
   unregister(Indie): void
 }
+class Indie {
+  setMessages(messages: array<Message>)
+  deleteMessages(): void
+  dispose(): void
+}
 ```
