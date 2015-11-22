@@ -8,6 +8,7 @@ Here's what you need to add to your `package.json` file:
     "versions": {
       "1.0.0": "consumeLinter"
     }
+  }
 }
 ```
 
