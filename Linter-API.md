@@ -49,6 +49,7 @@ If you think that you don't need to be asynchronous, then you can return the dir
   type: string,
   text?: string,
   html?: string,
+  name?: string,
   filePath?: string,
   range?: Range,
   trace?: Array<Trace>
@@ -68,6 +69,7 @@ It can be used to provide backtraces or references to other files or ranges. Thi
   type: "Trace",
   text?: string,
   html?: string,
+  name?: string,
   filePath: string,
   range?: Range,
   class?: string
