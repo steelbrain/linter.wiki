@@ -1,6 +1,4 @@
-### Upgrading linters to the new API
-
-__Note:__ You don't need to set `linter-package:true` in the package.json file. and init.coffee is an example of a main file.
+You no longer need to set `linter-package:true` in the package.json file. and init.coffee is an example of a main file.
 
 **package.json**
 ```json
