@@ -10,7 +10,7 @@ You no longer need to set `linter-package:true` in the package.json file. and in
   }
 },
 "dependencies": {
-  "atom-linter": "^3.2.0"
+  "atom-linter": "^4.3.4"
 }
 ```
 ***init.coffee***
