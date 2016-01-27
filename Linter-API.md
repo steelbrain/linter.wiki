@@ -44,8 +44,8 @@ module.exports = {
           }]
         })
       }
-      return provider
     }
+    return provider
   }
 }
 ```
