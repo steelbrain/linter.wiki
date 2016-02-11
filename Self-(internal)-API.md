@@ -1,5 +1,7 @@
 Linter's self service provides an API to External Packages to manipulate Linter's messages, or subscribe to message events or more.
 
+**Note**: Compatibility in self API is not guaranteed and can be broken at any point. We will however try to ping package authors which use the self API services being removed but no guarantees!!
+
 #### Defining a consumer
 You'll need to add this in your package's package.json file
 ```js
