@@ -89,7 +89,7 @@ __Note:__ You must either provide `text` or `html`, providing both is an error.
 
 ##### Fix
 
-`Fix` objects allow a linter to suggest a possible fix to the user for a messages issue.
+`Fix` objects allow a linter to suggest a possible fix to the user for a message's issue.
 
 ```js
 {
