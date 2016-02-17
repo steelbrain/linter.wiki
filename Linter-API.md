@@ -62,14 +62,15 @@ If you think that you don't need to be asynchronous, then you can return the dir
   name?: string,
   filePath?: string,
   range?: Range,
-  trace?: Array<Trace>
+  trace?: Array<Trace>,
+  fix?: Fix
 }
 ```
 __Note:__ You must either provide `text` or `html`, providing both is an error.
 
-`Trace` is another `type` that you embed inside an `Error` or `Warning`.
+##### Trace
 
-It can be used to provide traces or references to other files or positions. The type of traces can be anything, but is recommended to be `Trace` for visual ease.
+`Trace` objects can be used to provide traces or references to other files or positions. The type of traces can be anything, but is recommended to be `'Trace'` for visual ease.
 
 ![Screenshot](https://cloud.githubusercontent.com/assets/4278113/10680812/6ecf6d64-78e0-11e5-972b-4a47261d19e3.png)
 
@@ -85,3 +86,17 @@ It can be used to provide traces or references to other files or positions. The 
   class?: string
 }
 ```
+
+##### Fix
+
+`Fix` objects allow a linter to suggest a possible fix to the user for a messages issue.
+
+```js
+{
+  range: Range,
+  newText: string,
+  oldText?: string
+}
+```
+
+_Note: Currently not implemented in Linter._
