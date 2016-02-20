@@ -59,7 +59,7 @@ If you think that you don't need to be asynchronous, then you can return the dir
   type: string,
   text?: string,
   html?: string,
-  name?: string,
+  name?: string,  // Only specify this if you want the name to be something other than your linterProvider.name
   filePath?: string,
   range?: Range,
   trace?: Array<Trace>,
