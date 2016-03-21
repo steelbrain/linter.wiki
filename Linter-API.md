@@ -83,7 +83,8 @@ __Note:__ You must either provide `text` or `html`, providing both is an error.
   name?: string,  // Only specify this if you want the name to be something other than your linterProvider.name
   filePath: string,
   range?: Range,
-  class?: string
+  class?: string,
+  severity?: 'error' | 'warning' | 'info'
 }
 ```
 
