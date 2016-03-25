@@ -63,7 +63,9 @@ If you think that you don't need to be asynchronous, then you can return the dir
   filePath?: string,
   range?: Range,
   trace?: Array<Trace>,
-  fix?: Fix
+  fix?: Fix,
+  severity?: 'error' | 'warning' | 'info',
+  selected?: Function
 }
 ```
 __Note:__ You must either provide `text` or `html`, providing both is an error.
