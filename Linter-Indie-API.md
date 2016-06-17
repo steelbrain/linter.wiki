@@ -45,7 +45,6 @@ Because we're adding the provider to disposables, the provider's messages will a
 class IndieRegistry {
   register({name}): Indie
   has(Indie): Boolean
-  unregister(Indie): void
 }
 class Indie {
   setMessages(messages: array<Message>)
