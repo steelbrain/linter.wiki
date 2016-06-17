@@ -44,7 +44,6 @@ Because we're adding the provider to disposables, the provider's messages will a
 ```js
 class IndieRegistry {
   register({name}): Indie
-  has(Indie): Boolean
 }
 class Indie {
   setMessages(messages: array<Message>)
