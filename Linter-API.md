@@ -1,3 +1,5 @@
+⚠️ ⚠️ ⚠️ The wiki docs have been deprecated in favor of [`/docs` in repo](https://github.com/steelbrain/linter/tree/master/docs) ⚠️ ⚠️ ⚠️ 
+
 The Linter API allows you to lint files of different specified scopes.
 
 __Note:__ Linter also supports PUSH style linters with a different API service. See [Linter-Indie-API](Linter-Indie-API)
