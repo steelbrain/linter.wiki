@@ -1,3 +1,5 @@
+⚠️ ⚠️ ⚠️ The wiki docs have been deprecated in favor of [`/docs` in repo](https://github.com/steelbrain/linter/tree/master/docs) ⚠️ ⚠️ ⚠️ 
+
 # Configuring AtomLinter
 There are all sorts of useful changes you can make to how the AtomLinter behaves. You can tweak most of its behaviour by adding lines to your Atom config: `config.cson`. 
 
