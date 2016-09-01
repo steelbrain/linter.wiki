@@ -1,3 +1,5 @@
+⚠️ ⚠️ ⚠️ The wiki docs have been deprecated in favor of [`/docs` in repo](https://github.com/steelbrain/linter/tree/master/docs) ⚠️ ⚠️ ⚠️ 
+
 There are some linters that do not depend on the user saving the file to update their output. Those providers can consume the `linter-indie` to register their linters and update them as they like.
 
 Here's what you need to add to your `package.json` file:
