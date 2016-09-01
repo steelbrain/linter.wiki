@@ -1,3 +1,5 @@
+⚠️ ⚠️ ⚠️ The wiki docs have been deprecated in favor of [`/docs` in repo](https://github.com/steelbrain/linter/tree/master/docs) ⚠️ ⚠️ ⚠️ 
+
 You no longer need to set `linter-package:true` in the package.json file. and init.coffee is an example of a main file.
 
 **package.json**
