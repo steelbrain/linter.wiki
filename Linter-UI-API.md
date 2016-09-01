@@ -1,3 +1,5 @@
+⚠️ ⚠️ ⚠️ The wiki docs have been deprecated in favor of [`/docs` in repo](https://github.com/steelbrain/linter/tree/master/docs) ⚠️ ⚠️ ⚠️ 
+
 In the recent versions of linter, linter is only the base package now and even the UI is handled by external packages. Linter UI API allows people to use/write their own UIs for linters to make it fit their tastes.
 
 ### Defining a provider
